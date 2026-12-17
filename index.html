@@ -424,6 +424,7 @@ function finish(){
 
 /* ============ ВРАЩЕНИЕ СЕРТИФИКАТА ============ */
 var ry=0,rx=0,vry=0,vrx=0,introRy=0,introRx=0,target=0,rotating=false,rdrag=false,lx=0,ly=0,lt=0,swayT=0;
+var faceSide=null;
 function applyTilt(intro){
   var sway=0,swayX=0;
   if(rotating&&!rdrag&&Math.abs(vry)<.4){swayT+=.016;sway=Math.sin(swayT*1.3)*3.2;swayX=Math.cos(swayT*1.05)*2}
@@ -431,6 +432,9 @@ function applyTilt(intro){
   var persp=Math.max(G.cw*kScale()*3.4,700);
   tiltEl.style.transform="perspective("+persp+"px) rotateX("+X+"deg) rotateY("+Y+"deg)";
   var m=((Y%360)+360)%360;
+  /* страховка для телефонов: прячем обратную сторону грани вручную, чтобы слово «Сертификат» с обложки не просвечивало на обороте */
+  var front=Math.cos(Y*Math.PI/180)>=0;
+  if(front!==faceSide){faceSide=front;var ff=document.querySelector(".f-front"),fb=document.querySelector(".f-back");ff.style.visibility=front?"visible":"hidden";fb.style.visibility=front?"hidden":"visible"}
   var sx=(((m%180)/180)*200-50)+"%";
   $("sheenF").style.setProperty("--sx",sx);$("sheenB").style.setProperty("--sx",sx);
   var cs=$("cshadow");
